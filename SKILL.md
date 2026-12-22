@@ -65,3 +65,11 @@ A escolha depende sempre da existência do arquivo no disco local:
 - **Escopo estrito sem sobrescrita acidental:** altere apenas os arquivos exigidos pela tarefa. Se precisar sobrescrever um arquivo inteiro existente ou tocar em algo fora do escopo pedido, pare e peça confirmação antes (salvo quando a tarefa pedir explicitamente para reescrever aquele arquivo).
 - **Conferência final condicional:** se o projeto tiver Git (`.git`), rode `git status -s` e `git diff --stat` ao final e sinalize qualquer alteração inesperada; se não tiver Git, liste todos os arquivos criados/alterados e os validados.
 - **Validação conforme o tipo de arquivo:** valide apenas o que se aplicar ao que foi alterado (ex.: JSON com `python3 -m json.tool`, XML com `xml.etree.ElementTree`, Python com `python3 -m py_compile`, build quando solicitado).
+
+### Ambiente Android / Termux (FUSE)
+Quando o projeto estiver em `/storage/emulated/0` ou `/sdcard`:
+- O FUSE do Android tem atraso de cache e gravação. **Nunca** reaplique um patch só porque a mudança não apareceu na hora.
+- Edite em uma única operação e sincronize (`f.flush(); os.fsync(f.fileno())` em Python, ou `sync; sleep 2` no shell) **antes** de verificar.
+- Confira com **uma única leitura** após a espera (ex.: `grep -c "nome_da_funcao" arquivo`).
+- Se continuar ausente ou duplicado, pare após no máximo **2 tentativas** e avise o usuário em vez de entrar em loop.
+
