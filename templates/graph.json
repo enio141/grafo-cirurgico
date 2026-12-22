@@ -1,0 +1,14 @@
+{
+  "projeto": "NomeDoProjeto",
+  "atualizado_em": "2026-12-14",
+  "agente_preferido": "",
+  "deps_externas": [],
+  "nos": {
+    "exemplo_modulo": {
+      "arquivo": "caminho/do/arquivo.ext",
+      "funcao": "Resumo curto do que este arquivo faz",
+      "depende_de": [],
+      "usado_por": []
+    }
+  }
+}
