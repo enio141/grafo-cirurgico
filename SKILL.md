@@ -67,9 +67,12 @@ A escolha depende sempre da existência do arquivo no disco local:
 - **Validação conforme o tipo de arquivo:** valide apenas o que se aplicar ao que foi alterado (ex.: JSON com `python3 -m json.tool`, XML com `xml.etree.ElementTree`, Python com `python3 -m py_compile`, build quando solicitado).
 
 ### Ambiente Android / Termux (FUSE)
-Quando o projeto estiver em `/storage/emulated/0` ou `/sdcard`:
+Esta regra **aplica-se apenas** a agentes de terminal no Android (**Codex CLI**, **Antigravity CLI / `agy`**, **OpenCode**, **Claude Code** e scripts no Termux) quando o projeto estiver em armazenamento compartilhado (`/storage/emulated/0` ou `/sdcard`).
+
+**Exceção:** **não se aplica ao Antigravity Mobile** (quando ele opera no disco/sandbox próprio, sem acessar `/storage/emulated/0` via FUSE) nem a ambientes rodando no disco nativo do sistema (nuvem, container ou pasta nativa `$HOME`/ext4 do Termux).
+
+Quando a regra se aplicar:
 - O FUSE do Android tem atraso de cache e gravação. **Nunca** reaplique um patch só porque a mudança não apareceu na hora.
 - Edite em uma única operação e sincronize (`f.flush(); os.fsync(f.fileno())` em Python, ou `sync; sleep 2` no shell) **antes** de verificar.
 - Confira com **uma única leitura** após a espera (ex.: `grep -c "nome_da_funcao" arquivo`).
 - Se continuar ausente ou duplicado, pare após no máximo **2 tentativas** e avise o usuário em vez de entrar em loop.
-
